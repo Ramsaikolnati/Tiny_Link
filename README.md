@@ -1,40 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# TinyLink — URL Shortener (Next.js + Neon Postgres)
 
-## Getting Started
+TinyLink is a simple and modern URL shortener similar to Bitly.  
+It lets users create short links, view click stats, and manage URLs easily.
 
-First, run the development server:
+🔗 **Live Demo:** https://tiny-link-five.vercel.app  
+📦 **GitHub Repo:** https://github.com/Ramsaikolnati/Tiny_Link
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Features
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+- Shorten long URLs with optional **custom short codes**
+- **302 Redirect** using `/:code`
+- **Click tracking** and **last clicked timestamp**
+- **Delete** links — deleted codes return **404**
+- Clean dashboard UI to add, view, copy, and delete links
+- Stats API to view link details
+- Health check endpoint `/healthz`
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## 🛠 Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js (Pages Router)**
+- **React**
+- **Tailwind CSS**
+- **Neon PostgreSQL**
+- **Vercel Deployment**
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔌 API Endpoints
 
-## Deploy on Vercel
+### Create Link  
+`POST /api/links`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### List Links  
+`GET /api/links`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+### Get Link Stats  
+`GET /api/links/:code`
+
+### Delete Link  
+`DELETE /api/links/:code`
+
+### Redirect  
+`GET /:code` → 302 redirect or 404
+
+### Health Check  
+`GET /healthz`
+
+---
+
+## 🗄 Database Schema
+
+```sql
+CREATE TABLE links (
+  code VARCHAR(8) PRIMARY KEY,
+  target_url TEXT NOT NULL,
+  clicks BIGINT DEFAULT 0,
+  last_clicked TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+Environment Variables
+
+DATABASE_URL=
+NEXT_PUBLIC_BASE_URL=
+
+Deployment
+
+Frontend + API hosted on Vercel
+Database hosted on Neon PostgreSQL
