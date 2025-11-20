@@ -55,6 +55,16 @@ It lets users create short links, view click stats, and manage URLs easily.
 
 ---
 
+## Environment Variables
+
+DATABASE_URL=
+NEXT_PUBLIC_BASE_URL=
+
+## Deployment
+
+Frontend + API hosted on Vercel
+Database hosted on Neon PostgreSQL
+
 ## 🗄 Database Schema
 
 ```sql
@@ -66,12 +76,3 @@ CREATE TABLE links (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-Environment Variables
-
-DATABASE_URL=
-NEXT_PUBLIC_BASE_URL=
-
-Deployment
-
-Frontend + API hosted on Vercel
-Database hosted on Neon PostgreSQL
